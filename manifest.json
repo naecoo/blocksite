@@ -3,5 +3,32 @@
   "name": "BlockSite",
   "version": "1.0.0",
   "description": "Minimal website blocker for maintaining focus",
-  "_comment": "This is a placeholder manifest.json. Critical fields (permissions, background scripts, content scripts, etc.) will be added in Task 2."
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.ts"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "src/assets/icons/icon-16.png",
+      "48": "src/assets/icons/icon-48.png",
+      "128": "src/assets/icons/iconic-128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "src/assets/icons/icon-16.png",
+    "48": "src/assets/icons/icon-48.png",
+    "128": "src/assets/icons/icon-128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": []
+  }
 }
