@@ -7,7 +7,6 @@ export default defineConfig({
     crx({ manifest }),
   ],
   build: {
-    outDir: 'dist',
-    emptyOutDir: true,
+    target: 'es2020',
   },
 });

@@ -1,5 +1,3 @@
-import { BLOCKED_PAGE_URL } from './constants.js';
-
 export function patternToRegex(pattern: string): RegExp {
   let regexPattern = pattern;
 
@@ -7,8 +5,8 @@ export function patternToRegex(pattern: string): RegExp {
   regexPattern = regexPattern.replace(/\*/g, '.*');
 
   // Escape special regex characters except *
-  const specialChars = /[.+?^${}()|[\]\\]/g;
-  regexPattern = regexPattern.replace(specialChars, '\\$&');
+  const special = /[.+?^${}()|[\]\\]/g;
+  regexPattern = regexPattern.replace(special, '\\$&');
 
   return new RegExp(`^${regexPattern}$`, 'i');
 }
@@ -45,15 +43,14 @@ export function urlMatchesPattern(url: string, pattern: string): boolean {
 
 export function patternToDeclarativeRule(
   pattern: string,
-  ruleId: number,
-  redirectUrl: string
+  ruleId: number
 ): chrome.declarativeNetRequest.Rule {
   const rule: chrome.declarativeNetRequest.Rule = {
     id: ruleId,
     priority: 1,
     action: {
       type: chrome.declarativeNetRequest.RuleActionType.REDIRECT,
-      redirect: { regexSubstitution: redirectUrl },
+      redirect: { extensionPath: 'src/blocked/blocked.html' },
     },
     condition: {
       urlFilter: pattern,

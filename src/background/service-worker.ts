@@ -1,5 +1,6 @@
 import { Storage } from '../shared/storage.js';
-import { patternToDeclarativeRule, BLOCKED_PAGE_URL } from '../shared/pattern-matcher.js';
+import { patternToDeclarativeRule } from '../shared/pattern-matcher.js';
+import { BLOCKED_PAGE_URL } from '../shared/constants.js';
 import type { BlockedSite, TempUnlock } from '../shared/types.js';
 
 const RULE_ID_START = 1000;
@@ -15,7 +16,7 @@ async function updateBlockingRules(): Promise<void> {
   // Create rules for blocked sites that are not temporarily unlocked
   const rules: chrome.declarativeNetRequest.Rule[] = config.blockedSites
     .filter((site) => !unlockedPatterns.has(site.pattern))
-    .map((site, index) => patternToDeclarativeRule(site.pattern, RULE_ID_START + index, BLOCKED_PAGE_URL));
+    .map((site, index) => patternToDeclarativeRule(site.pattern, RULE_ID_START + index));
 
   // Remove old rules
   const oldRules = await chrome.declarativeNetRequest.getDynamicRules();

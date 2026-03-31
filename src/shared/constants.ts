@@ -10,4 +10,4 @@ export const TEMP_UNLOCK_DURATIONS: { value: number; label: string }[] = [
 
 export const DEFAULT_GROUPS = ['Work', 'Entertainment', 'Social Media'];
 
-export const BLOCKED_PAGE_URL = chrome.runtime.getURL('src/blocked/blocked.html');
+export const BLOCKED_PAGE_URL = 'blocked.html';

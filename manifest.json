@@ -17,18 +17,24 @@
   "action": {
     "default_popup": "src/popup/popup.html",
     "default_icon": {
-      "16": "src/assets/icons/icon-16.png",
-      "48": "src/assets/icons/icon-48.png",
-      "128": "src/assets/icons/icon-128.png"
+      "16": "assets/icons/icon.svg",
+      "48": "assets/icons/icon.svg",
+      "128": "assets/icons/icon.svg"
     }
   },
   "options_page": "src/options/options.html",
   "icons": {
-    "16": "src/assets/icons/icon-16.png",
-    "48": "src/assets/icons/icon-48.png",
-    "128": "src/assets/icons/icon-128.png"
+    "16": "assets/icons/icon.svg",
+    "48": "assets/icons/icon.svg",
+    "128": "assets/icons/icon.svg"
   },
   "declarative_net_request": {
     "rule_resources": []
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["src/blocked/blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }
