@@ -4,9 +4,9 @@
   "description": "Minimal website blocker for maintaining focus",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "bun vite",
+    "build": "bun run vite build",
+    "preview": "bun run vite preview"
   },
   "devDependencies": {
     "@crxjs/vite-plugin": "^2.4.0",

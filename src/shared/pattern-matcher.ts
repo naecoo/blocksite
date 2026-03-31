@@ -40,23 +40,3 @@ export function urlMatchesPattern(url: string, pattern: string): boolean {
     return false;
   }
 }
-
-export function patternToDeclarativeRule(
-  pattern: string,
-  ruleId: number
-): chrome.declarativeNetRequest.Rule {
-  const rule: chrome.declarativeNetRequest.Rule = {
-    id: ruleId,
-    priority: 1,
-    action: {
-      type: chrome.declarativeNetRequest.RuleActionType.REDIRECT,
-      redirect: { extensionPath: 'src/blocked/blocked.html' },
-    },
-    condition: {
-      urlFilter: pattern,
-      resourceTypes: ['main_frame'],
-    },
-  };
-
-  return rule;
-}

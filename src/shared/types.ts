@@ -1,7 +1,5 @@
 export interface BlockSiteConfig {
-  passwordHash: string | null;
   blockedSites: BlockedSite[];
-  focusMode: boolean;
   tempUnlocks: TempUnlock[];
   version: string;
 }
@@ -26,4 +24,3 @@ export interface SiteStatus {
   isUnlocked: boolean;
 }
 
-export type TempUnlockDuration = 1 | 5 | 15 | 30; // minutes

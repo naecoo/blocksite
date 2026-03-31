@@ -5,7 +5,6 @@ import type { SiteStatus } from '../shared/types.js';
 const elements = {
   settingsBtn: document.getElementById('settings-btn') as HTMLButtonElement,
   statusSection: document.getElementById('status-section') as HTMLDivElement,
-  focusModeToggle: document.getElementById('focus-mode-toggle') as HTMLInputElement,
 };
 
 async function getCurrentTab(): Promise<chrome.tabs.Tab | undefined> {
@@ -62,7 +61,7 @@ function renderStatus(status: SiteStatus): void {
 
     ${effectiveBlocked ? `
       <div class="site-status">
-        This site is currently blocked. You can temporarily unlock it from the blocked page.
+        This site is currently blocked. Unlock options are available on the page.
       </div>
     ` : `
       <button id="block-btn" class="btn btn-primary">
@@ -73,7 +72,6 @@ function renderStatus(status: SiteStatus): void {
 
   if (!effectiveBlocked) {
     const blockBtn = document.getElementById('block-btn') as HTMLButtonElement;
-;
     blockBtn?.addEventListener('click', () => handleBlockSite(hostname));
   }
 }
@@ -82,14 +80,11 @@ async function handleBlockSite(hostname: string): Promise<void> {
   try {
     await Storage.addBlockedSite(hostname, 'Default');
 
-    // Notify background to update rules
     chrome.runtime.sendMessage({ type: 'UPDATE_RULES' });
 
-    // Reload status
     const tab = await getCurrentTab();
-    if (tab) {
-      const status = await getSiteStatus(tab);
-      renderStatus(status);
+    if (tab && tab.id) {
+      chrome.tabs.reload(tab.id);
     }
   } catch (error) {
     console.error('Failed to block site:', error);
@@ -99,33 +94,13 @@ async function handleBlockSite(hostname: string): Promise<void> {
   }
 }
 
-async function handleFocusModeChange(enabled: boolean): Promise<void> {
-  try {
-    await Storage.updateConfig({ focusMode: enabled });
-  } catch (error) {
-    console.error('Failed to update focus mode:', error);
-  }
-}
-
 async function openOptions(): Promise<void> {
   await chrome.runtime.openOptionsPage();
 }
 
 async function init(): Promise<void> {
-  // Load focus mode state
-  const config = await Storage.getConfig();
-  elements.focusModeToggle.checked = config.focusMode;
-
-;
-  // Focus mode toggle listener
-  elements.focusModeToggle.addEventListener('change', (e) => {
-    handleFocusModeChange((e.target as HTMLInputElement).checked);
-  });
-
-  // Settings button listener
   elements.settingsBtn.addEventListener('click', openOptions);
 
-  // Get current tab status
   elements.statusSection.innerHTML = '<div class="loading">Loading...</div>';
   const tab = await getCurrentTab();
 

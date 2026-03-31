@@ -20,17 +20,12 @@
       <section class="section">
         <h2 class="section-title">Website Management</h2>
         <div class="controls">
-          <input type="text" id="search-input" class="input" placeholder="Search sites..."></input>
+          <input type="text" id="search-input" class="input" placeholder="Search sites...">
           <button id="add-site-btn" class="btn btn-primary">+ Add</button>
         </div>
         <div id="sites-list" class="sites-list">
           <!-- Dynamic content -->
         </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Password Settings</h2>
-        <button id="change-password-btn" class="btn">Change Password</button>
       </section>
 
       <section class="section">
@@ -45,7 +40,7 @@
     </main>
   </div>
 
-  <!-- Modals -->
+  <!-- Add Site Modal -->
   <div id="add-site-modal" class="modal">
     <div class="modal-content">
       <h3>Add Blocked Site</h3>
@@ -56,19 +51,6 @@
       <div class="modal-actions">
         <button id="cancel-add-btn" class="btn">Cancel</button>
         <button id="confirm-add-btn" class="btn btn-primary">Add</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="password-modal" class="modal">
-    <div class="modal-content">
-      <h3>Change Password</h3>
-      <input type="password" id="current-password" class="input" placeholder="Current password">
-      <input type="password" id="new-password" class="input" placeholder="New password">
-      <input type="password" id="confirm-password" class="input" placeholder="Confirm new password">
-      <div class="modal-actions">
-        <button id="cancel-password-btn" class="btn">Cancel</button>
-        <button id="confirm-password-btn" class="btn btn-primary">Change</button>
       </div>
     </div>
   </div>

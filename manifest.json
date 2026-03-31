@@ -5,7 +5,6 @@
   "description": "Minimal website blocker for maintaining focus",
   "permissions": [
     "storage",
-    "declarativeNetRequest",
     "tabs"
   ],
   "host_permissions": [
@@ -28,13 +27,12 @@
     "48": "assets/icons/icon.svg",
     "128": "assets/icons/icon.svg"
   },
-  "declarative_net_request": {
-    "rule_resources": []
-  },
-  "web_accessible_resources": [
+  "content_scripts": [
     {
-      "resources": ["src/blocked/blocked.html"],
-      "matches": ["<all_urls>"]
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
     }
   ]
 }

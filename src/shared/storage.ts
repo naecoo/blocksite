@@ -2,9 +2,7 @@ import type { BlockSiteConfig, BlockedSite, TempUnlock } from './types.js';
 import { STORAGE_KEY, CONFIG_VERSION } from './constants.js';
 
 const DEFAULT_CONFIG: BlockSiteConfig = {
-  passwordHash: null,
   blockedSites: [],
-  focusMode: false,
   tempUnlocks: [],
   version: CONFIG_VERSION,
 };

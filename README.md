@@ -18,10 +18,10 @@ A minimal Chrome extension for blocking websites to maintain focus.
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Build the extension
-npm run build
+bun run build
 
 # Load into Chrome
 1. Go to chrome://extensions/
